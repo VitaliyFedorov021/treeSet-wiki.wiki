@@ -1,16 +1,27 @@
 TreeSet - реализация интерфейса SortedSet. Создаёт набор, который, как и все реализации Set, хранит уникальные значения(т.е. Если это набор типа Integer, то можно добавить одно число только 1 раз). Пример кода:
 
 public class Main {
+
     public static void main(String[] args) {
+
         Set<Integer> ints = new TreeSet<>();
+
         ints.add(6);
+
         ints.add(24);
+
         ints.add(14);
+
         ints.add(6);
+
         ints.add(643);
+
         ints.add(6);
+
         ints.forEach(System.out::println);
+
     }
+
 }
 
 Вывод:
@@ -23,9 +34,13 @@ public class Main {
 Теперь возникает вопрос, почему числа вывелись не в порядке добавления?? Всё дело в том, что TreeSet хранит данные в формате дерева(исходя из названия ясно). И по этому все значения сортируются по возрастанию. Числа - в порядке возрастания, строки и символы - по алфавиту. Пример:
 
 public class Main {
+
     public static void main(String[] args) {
+
         Set<String> ints = new TreeSet<>();
+
         ints.add("Привет");
+
         ints.add("Виктор");
         ints.add("Компьютер");
         ints.add("Алфавит");
