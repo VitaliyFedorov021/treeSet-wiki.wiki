@@ -54,6 +54,7 @@ Number
 Теперь возникает вопрос, что же делать с пользовательскими типами. Например, создадим класс Human
 
 public class Human {
+
     private int age;
     private String name;
 
