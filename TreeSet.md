@@ -59,6 +59,7 @@ Number
 Сначала идёт сортировка по английскому алфавиту, потом по русскому. Примечательно то, что имеет значение регистр первой буквы, например, если мы изменим "Алфавит" на "алфавит", это слово выведется последним
 
 ints.add("алфавит");
+
 Вывод:
 Number
 Виктор
@@ -71,6 +72,7 @@ Number
 public class Human {
 
     private int age;
+
     private String name;
 
     public int getAge() {
@@ -93,16 +95,20 @@ public class Human {
         this.age = age;
         this.name = name;
     }
+
 }
 
 И как же будет происходить сортировка, если мы создадим TreeSet людей?
 Любопытные могут попробовать, но скажу сразу, мы получим ClassCastException. Ключевым является это Human cannot be cast to class java.lang.Comparable.
 Для того, чтобы указать TreeSet-у как ему сортировать, необходимо чтобы класс Human имплиментировал интерфейс Comparable<T>, или же, создать другой класс, который будет имплиминтировать интерфейс Comparator<T> и переопределить метод сравнения, который укажет набору, как ему сортироваться. Т.к я больше предпочитаю второй вариант, покажу пример с ним.
 Создаём класс CompareByAge, который имплиминтирует интрфейс компаратор с генериком Human.
+
 import java.util.Comparator;
 
 public class CompareByAge implements Comparator<Human> {
+
     @Override
+
     public int compare(Human o1, Human o2) {
         return o1.getAge() - o2.getAge();
     }
@@ -111,12 +117,19 @@ public class CompareByAge implements Comparator<Human> {
 Обратите внимание на метод compare(...). Он возвращает int. Получается, если метод вернул число меньше 0, то тогда o2 больше, чем о1, и TreeSet меняет их местами, если больше 0, то о1 больше о2 и ничего не меняется, если 0, то они равны и так же ничего не меняется. Теперь, всё что нам надо, создать объект класса CompareByAge и передать его в конструктор TreeSet, вот как это выглядит в коде
 
 public class Main {
+
     public static void main(String[] args) {
+
         CompareByAge compareByAge = new CompareByAge();
+
         Set<Human> humans = new TreeSet<>(compareByAge);
+
         humans.add(new Human(23, "Vasiliy"));
+
         humans.add(new Human(18, "Vitaliy"));
+
         humans.add(new Human(15, "Zakhar"));
+
         humans.add(new Human(30, "Yuriy"));
         for (Human currentHuman:
              humans) {
